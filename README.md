@@ -2,17 +2,6 @@
 
 Unabhaengiges Drittanbieter-Tool. Keine Verbindung zu WhatsApp oder Meta; keine offizielle Anwendung.
 
-## Changelog v1.0.2
-- Fix: no system PATH or root-directory FFmpeg lookup; use only the private tools folder.
-- Setup verifies matching encoder/probe versions and performs a real two-pass H.264/AAC encode and JSON probe before accepting the binaries. Invalid or missing local binaries trigger a repair/download prompt.
-- Conversion validates the local tools again and reports their full paths and versions.
-- Dark-mode combo boxes use owner-drawn text; checkbox/label colors are explicit and controls are re-enabled before the conversion error dialog.
-- Persistent diagnostics: logs/setup-ffmpeg.log and logs/conversion.log.
-
-## Changelog v1.0.1
-- Renamed application, window title, executable and setup branding.
-- Added independent-tool disclaimer. No encoding changes.
-
 Kleine portable C#-WinForms-Anwendung für Windows 10/11, insbesondere für Xbox Game Bar / Win+G-Aufnahmen. Keine Administratorrechte, kein Python, kein .NET-SDK erforderlich. Die Oberfläche ist englischsprachig.
 
 ## Start
@@ -40,10 +29,3 @@ Standard: 720p, max. 30 FPS, 25 MB, AAC 22.05 kHz/64 kbps Stereo, Encoder fast. 
 
 Ausgabe: MP4, H.264 Main, yuv420p, keine B-Frames, AAC-LC und faststart. Diese Parameter sind bewusst auf breite Player-Kompatibilität ausgerichtet. WhatsApp kann selbst nochmals komprimieren; konkrete Limits und Akzeptanz hängen von Client und Übertragungsart ab. Ungewöhnlich niedrige Audio-Abtastraten können auf einzelnen Clients weniger zuverlässig sein; 44.1/48 kHz sind die konservative Wahl.
 
-## Teststatus
-
-Die Windows-GUI und Setup-Skripte konnten in der Linux-Umgebung nicht kompiliert oder ausgeführt werden: kein C#-Compiler verfügbar, kein Zugriff auf externe Paketdownloads. Die FFmpeg-Parameter wurden lokal mit synthetischen Testvideos verifiziert (siehe TESTS.md). Keine Behauptung eines vollständigen Windows-End-to-End-Tests. Der erste Windows-Start kompiliert das Programm lokal.
-
-## Fehlerdiagnose / Upgrade
-
-Alte App schließen, neues ZIP in einen eigenen Ordner entpacken und Setup.cmd starten. Download mit Enter oder Y bestätigen, wenn kein funktionierendes lokales Paar vorhanden ist. Bei einer Fehlermeldung die Datei `logs/setup-ffmpeg.log` bzw. `logs/conversion.log` zur Diagnose bereitstellen. Die Logs können lokale Dateipfade enthalten.
